@@ -14,7 +14,19 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The development command opens the application in your default browser once the
+server is ready. You can also open the local address printed in the terminal.
+
+The **Descargar CV** button generates a PDF from the current portfolio data.
+Example projects, the example certification and placeholder contact details are
+excluded. Update the portfolio through the admin panel to change the PDF. If
+the saved data cannot be retrieved, the page warns that the downloaded PDF
+uses fallback data; the warning is not included in the PDF.
+
+The page and PDF use `public/jorge-azul.png` as the profile photo. The original
+JPEG is kept as `public/jorge.jpeg`. To replace the displayed photo, update the
+PNG and restart the development server. For production, include the photo
+before building and deploying the application.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 

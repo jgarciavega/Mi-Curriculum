@@ -7,6 +7,7 @@ import Sections from '@/components/cv/Sections'
 import AdminShortcut from '@/components/AdminShortcut'
 import { defaultProjects, defaultSkills, defaultTimeline, defaultEducation, defaultContact } from '@/lib/defaultData'
 import { createClient } from '@supabase/supabase-js'
+import { readProfilePhoto } from '@/lib/profilePhoto'
 
 async function getSiteData() {
   await connection()
@@ -33,13 +34,14 @@ async function getSiteData() {
 }
 
 export default async function Home() {
-  const { projects, skills, timeline, education, contact } = await getSiteData()
+  const [siteData, photo] = await Promise.all([getSiteData(), readProfilePhoto()])
+  const { projects, skills, timeline, education, contact } = siteData
 
   return (
     <>
       <Header />
       <main>
-        <Hero />
+        <Hero hasPhoto={photo !== null} />
         <Sections
           projects={projects}
           skills={skills}

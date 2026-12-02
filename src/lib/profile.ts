@@ -1,0 +1,1 @@
+export const profileSummary = 'Soy desarrollador web con experiencia en front-end y diseño de interfaces. Me apasiona construir productos digitales con excelente experiencia de usuario, código limpio y diseño moderno.'

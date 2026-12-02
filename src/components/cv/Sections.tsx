@@ -1,4 +1,5 @@
 import { Project, Skill, TimelineItem, Education, Contact } from '@/types'
+import { profileSummary } from '@/lib/profile'
 
 interface Props {
   projects: Project[]
@@ -42,7 +43,7 @@ export default function Sections({ projects, skills, timeline, education, contac
         <span style={labelStyle}>01</span>
         <h3 className="text-xl font-bold mb-3">Sobre mí</h3>
         <p style={{ color: 'var(--muted)' }}>
-          Soy desarrollador web con experiencia en front-end y diseño de interfaces. Me apasiona construir productos digitales con excelente experiencia de usuario, código limpio y diseño moderno.
+          {profileSummary}
         </p>
         <div className="flex flex-wrap gap-2 mt-4">
           {['💡 Apasionado del diseño','⚡ Código limpio','🚀 Orientado a resultados','🌐 Siempre aprendiendo'].map(t => (

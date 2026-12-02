@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useState } from 'react'
+import Image from 'next/image'
 
 const phrases = [
   'Desarrollador Web Front-end',
@@ -7,11 +8,44 @@ const phrases = [
   'Apasionado del código limpio',
 ]
 
-export default function Hero() {
+export default function Hero({ hasPhoto }: { hasPhoto: boolean }) {
   const [text, setText] = useState('')
   const [phraseIdx, setPhraseIdx] = useState(0)
   const [charIdx, setCharIdx] = useState(0)
   const [deleting, setDeleting] = useState(false)
+  const [downloading, setDownloading] = useState(false)
+  const [downloadMessage, setDownloadMessage] = useState('')
+
+  async function downloadCv() {
+    setDownloading(true)
+    setDownloadMessage('')
+    try {
+      const response = await fetch('/api/cv')
+      if (!response.ok) throw new Error(`Error al generar el CV: ${response.status}`)
+
+      const pdf = await response.blob()
+      const url = URL.createObjectURL(pdf)
+      const link = document.createElement('a')
+      link.href = url
+      link.download = 'CV-Jorge-Garcia.pdf'
+      document.body.appendChild(link)
+      try {
+        link.click()
+      } finally {
+        link.remove()
+        setTimeout(() => URL.revokeObjectURL(url), 1000)
+      }
+
+      if (response.headers.get('X-CV-Data-Status') === 'fallback') {
+        setDownloadMessage('No se pudo acceder a los datos guardados; el CV contiene datos de respaldo y podría no estar actualizado.')
+      }
+    } catch (error) {
+      console.error('No se pudo descargar el CV:', error)
+      setDownloadMessage('No se pudo descargar el CV. Inténtalo de nuevo más tarde.')
+    } finally {
+      setDownloading(false)
+    }
+  }
 
   useEffect(() => {
     const current = phrases[phraseIdx]
@@ -54,13 +88,18 @@ export default function Hero() {
         {/* Avatar */}
         <div className="shrink-0">
           <div
-            className="w-28 h-28 md:w-36 md:h-36 rounded-full flex items-center justify-center text-3xl font-bold"
+            className="w-40 h-40 md:w-48 md:h-48 rounded-full flex items-center justify-center overflow-hidden text-3xl font-bold"
             style={{
-              background: 'linear-gradient(135deg, var(--accent), var(--accent-2))',
-              boxShadow: '0 0 40px rgba(41,121,255,0.35)',
+              background: hasPhoto ? '#10233f' : 'linear-gradient(135deg, var(--accent), var(--accent-2))',
+              border: '3px solid #d4a64a',
+              color: '#fff',
+              boxShadow: '0 0 40px rgba(212,166,74,0.25)',
             }}
           >
-            JG
+            {hasPhoto ? (
+              <Image src="/jorge-azul.png" alt="Foto de Jorge Ignacio Garcia Vega" width={192} height={192}
+                className="w-[86%] h-[86%] object-contain" unoptimized priority />
+            ) : 'JG'}
           </div>
         </div>
 
@@ -79,10 +118,11 @@ export default function Hero() {
             {text}<span className="animate-blink" style={{ color: 'var(--accent)' }}>|</span>
           </p>
           <div className="flex gap-4 flex-wrap">
-            <a
-              href="/cv.pdf"
-              download
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 hover:scale-105"
+            <button
+              type="button"
+              onClick={downloadCv}
+              disabled={downloading}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 hover:scale-105 disabled:opacity-60"
               style={{ background: 'linear-gradient(135deg, var(--accent), var(--accent-2))', color: '#fff' }}
             >
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -90,8 +130,8 @@ export default function Hero() {
                 <polyline points="7,10 12,15 17,10"/>
                 <line x1="12" y1="15" x2="12" y2="3"/>
               </svg>
-              Descargar CV
-            </a>
+              {downloading ? 'Preparando CV...' : 'Descargar CV'}
+            </button>
             <a
               href="#historial"
               className="px-5 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 hover:scale-105"
@@ -100,6 +140,11 @@ export default function Hero() {
               Ver historial
             </a>
           </div>
+          {downloadMessage && (
+            <p role="status" className="mt-4 max-w-md text-sm" style={{ color: 'var(--muted)' }}>
+              {downloadMessage}
+            </p>
+          )}
         </div>
       </div>
     </section>

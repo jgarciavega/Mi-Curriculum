@@ -5,7 +5,7 @@ export default function Header() {
   return (
     <>
       {/* Logo fijo fuera del header */}
-      <div className="fixed top-2 left-6 z-[200]">
+      <div className="pointer-events-none fixed top-2 left-6 z-[200]">
         <Image
           src="/logo.png"
           alt="Logo"

@@ -23,10 +23,10 @@ excluded. Update the portfolio through the admin panel to change the PDF. If
 the saved data cannot be retrieved, the page warns that the downloaded PDF
 uses fallback data; the warning is not included in the PDF.
 
-The page and PDF use `public/jorge-azul.png` as the profile photo. The original
-JPEG is kept as `public/jorge.jpeg`. To replace the displayed photo, update the
-PNG and restart the development server. For production, include the photo
-before building and deploying the application.
+The page and PDF use the same profile photo. Create a private Supabase Storage
+bucket named `profile-photo`, then upload a JPEG or PNG of up to 3 MB from the
+admin panel. Until a photo is uploaded, `public/jorge-azul.png` is used as the
+fallback. The original JPEG is kept as `public/jorge.jpeg`.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 

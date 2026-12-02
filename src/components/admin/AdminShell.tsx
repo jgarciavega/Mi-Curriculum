@@ -11,6 +11,7 @@ const links = [
   { href: '/admin/timeline',  icon: '📋', label: 'Historial' },
   { href: '/admin/education', icon: '🎓', label: 'Educación' },
   { href: '/admin/contact',   icon: '✉️', label: 'Contacto' },
+  { href: '/admin/photo',     icon: '📷', label: 'Foto de perfil' },
 ]
 
 interface Props {

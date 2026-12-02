@@ -97,7 +97,7 @@ export default function Hero({ hasPhoto }: { hasPhoto: boolean }) {
             }}
           >
             {hasPhoto ? (
-              <Image src="/jorge-azul.png" alt="Foto de Jorge Ignacio Garcia Vega" width={192} height={192}
+              <Image src="/api/profile-photo" alt="Foto de Jorge Ignacio Garcia Vega" width={192} height={192}
                 className="w-[86%] h-[86%] object-contain" unoptimized priority />
             ) : 'JG'}
           </div>

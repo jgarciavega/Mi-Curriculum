@@ -12,7 +12,9 @@ export async function readProfilePhoto(): Promise<Buffer | null> {
     .download(profilePhotoPath, {}, { cache: 'no-store' })
 
   if (data) return Buffer.from(await data.arrayBuffer())
-  if (error && error.status !== 404) {
+  const photoNotFound = error?.status === 404 ||
+    (error?.status === 400 && error.statusCode === '404' && error.message === 'Object not found')
+  if (error && !photoNotFound) {
     console.error('No se pudo consultar la foto de perfil:', error)
   }
 

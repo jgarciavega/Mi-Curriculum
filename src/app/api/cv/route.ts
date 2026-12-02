@@ -49,10 +49,13 @@ async function getCvData() {
 type CvData = Awaited<ReturnType<typeof getCvData>>
 
 async function createPdf(data: CvData, photo: Buffer | null): Promise<Buffer> {
+  const fontDirectory = join(process.cwd(), 'node_modules', '@fontsource', 'noto-sans', 'files')
+  const regularFont = join(fontDirectory, 'noto-sans-latin-400-normal.woff')
   const doc = new PDFDocument({
     size: 'A4',
     margins: { top: 48, bottom: 48, left: 158, right: 48 },
     info: { Title: 'Currículum - Ing. Jorge Ignacio Garcia Vega' },
+    font: regularFont,
   })
   const chunks: Buffer[] = []
   const finished = new Promise<Buffer>((resolve, reject) => {
@@ -61,8 +64,7 @@ async function createPdf(data: CvData, photo: Buffer | null): Promise<Buffer> {
     doc.on('error', reject)
   })
 
-  const fontDirectory = join(process.cwd(), 'node_modules', '@fontsource', 'noto-sans', 'files')
-  doc.registerFont('regular', readFileSync(join(fontDirectory, 'noto-sans-latin-400-normal.woff')))
+  doc.registerFont('regular', readFileSync(regularFont))
   doc.registerFont('bold', readFileSync(join(fontDirectory, 'noto-sans-latin-700-normal.woff')))
   const left = doc.page.margins.left
   const width = doc.page.width - left - doc.page.margins.right
